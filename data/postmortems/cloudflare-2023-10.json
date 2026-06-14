@@ -1,0 +1,59 @@
+{
+  "incident_id": "cloudflare-2023-10",
+  "company": "Cloudflare",
+  "date": "2023-10-04",
+  "duration_minutes": 212,
+  "affected_services": [
+    "1.1.1.1",
+    "WARP",
+    "Zero Trust",
+    "third party DNS resolvers"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "The 1.1.1.1 resolver systems failed to parse the new ZONEMD record in the root zone, causing them to use a stale version of the root zone.",
+  "timeline": [
+    {
+      "time": "2023-09-21 06:30 UTC",
+      "event": "Last successful pull of the root zone"
+    },
+    {
+      "time": "2023-10-04 07:00 UTC",
+      "event": "DNSSEC signatures in the root zone obtained on 21 September expired"
+    },
+    {
+      "time": "07:57 UTC",
+      "event": "First external reports of unexpected SERVFAILs started coming in"
+    },
+    {
+      "time": "08:03 UTC",
+      "event": "Internal Cloudflare incident declared"
+    },
+    {
+      "time": "08:50 UTC",
+      "event": "Initial attempt made at stopping 1.1.1.1 from serving responses using the stale root zone file with an override rule"
+    },
+    {
+      "time": "10:30 UTC",
+      "event": "Stopped 1.1.1.1 from preloading the root zone file entirely"
+    },
+    {
+      "time": "10:32 UTC",
+      "event": "Responses returned to normal"
+    },
+    {
+      "time": "11:02 UTC",
+      "event": "Incident closed"
+    }
+  ],
+  "resolution": "Stopping 1.1.1.1 from preloading the root zone file entirely resolved the issue",
+  "prevention_measures": [
+    "Adding alerts to notify when static_zone serves a stale root zone file",
+    "Re-evaluating how to ingest and distribute the root zone internally",
+    "Improving test coverage and related processes",
+    "Ensuring the lifetime of cached root zone data is better managed"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/",
+  "source_title": "Cloudflare"
+}

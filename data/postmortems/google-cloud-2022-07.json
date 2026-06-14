@@ -1,0 +1,51 @@
+{
+  "incident_id": "google-cloud-2022-07",
+  "company": "Google Cloud",
+  "date": "2022-07-14",
+  "duration_minutes": 1172,
+  "affected_services": [
+    "Google Cloud Networking",
+    "Google Cloud Storage (GCS)",
+    "Google BigQuery"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "An issue with a new control plane configuration rollout caused low-priority classified traffic capacity reduction in Google's internal backbone network connecting data centers.",
+  "timeline": [
+    {
+      "time": "2022-07-14 19:30 US/Pacific",
+      "event": "Incident began"
+    },
+    {
+      "time": "2022-07-15 02:00 US/Pacific",
+      "event": "Google engineers observed performance degradation in Cloud Networking"
+    },
+    {
+      "time": "2022-07-15 03:50 US/Pacific",
+      "event": "First mitigation attempt to halt the ongoing rollout"
+    },
+    {
+      "time": "2022-07-15 08:40 US/Pacific",
+      "event": "First attempt to mitigate using a configuration push"
+    },
+    {
+      "time": "2022-07-15 12:40 US/Pacific",
+      "event": "Configuration was updated correctly, mitigating the majority of impact"
+    },
+    {
+      "time": "2022-07-15 15:02 US/Pacific",
+      "event": "Services for all customers had been restored"
+    }
+  ],
+  "resolution": "The engineering team shifted their mitigation efforts toward a global rollback of the problematic configuration, and by 15:02 US/Pacific on 15 July 2022, services for all customers had been restored.",
+  "prevention_measures": [
+    "Improve signals to detect significant changes in traffic for upgraded domains in the backbone network",
+    "Improve dashboards that help debugging global- and domain-level control failures and configuration status",
+    "Improve the automated handling of disconnected local Software Defined Networking (SDN) controllers",
+    "Improve the global safety systems that globally halt elective rollouts on Google's wide area (WAN) networks, when global capacity is reduced",
+    "Further isolate production network neighborhoods"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+  "source_title": "Google"
+}

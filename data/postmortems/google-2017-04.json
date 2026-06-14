@@ -1,0 +1,46 @@
+{
+  "incident_id": "google-2017-04",
+  "company": "Google",
+  "date": "2017-04-05",
+  "duration_minutes": 22,
+  "affected_services": [
+    "Google Cloud HTTP(S) Load Balancer",
+    "App Engine Flexible apps"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A bug in the HTTP(S) Load Balancer configuration update process caused it to revert to a configuration that was substantially out of date.",
+  "timeline": [
+    {
+      "time": "01:13 PDT",
+      "event": "Incident began with 25% error rate for HTTP(S) Load Balancer requests"
+    },
+    {
+      "time": "01:22 PDT",
+      "event": "Google engineers were paged"
+    },
+    {
+      "time": "01:34 PDT",
+      "event": "Configuration update process was switched to use a different master server"
+    },
+    {
+      "time": "01:35 PDT",
+      "event": "Incident ended"
+    },
+    {
+      "time": "05:16 PDT",
+      "event": "Configuration updates to the HTTP(S) Load Balancer were resumed"
+    }
+  ],
+  "resolution": "Google engineers switched the configuration update process to use a different master server, which mitigated the issue for most services within one minute.",
+  "prevention_measures": [
+    "Master servers will be configured to never push HTTP(S) Load Balancer configurations that are more than a few hours old.",
+    "Google Frontend servers will reject loading a configuration file that is more than a few hours old.",
+    "Improve testing for new HTTP(S) Load Balancer configurations so that out-of-date configurations are flagged before being pushed to production.",
+    "Fix the issue that caused the master server to fail when reading files from Google's distributed file system.",
+    "Fix the issue that caused health check failures on Google Frontends during heavy garbage collection."
+  ],
+  "difficulty": "medium",
+  "source_url": "https://status.cloud.google.com/incident/compute/17007#5659118702428160",
+  "source_title": "Google"
+}

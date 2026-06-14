@@ -1,0 +1,47 @@
+{
+  "incident_id": "razorpay-2019-12",
+  "company": "Razorpay",
+  "date": "2019-12",
+  "duration_minutes": 360,
+  "affected_services": [
+    "API",
+    "RDS database"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "Incorrect configuration of MySQL parameter innodb_flush_log_at_trx_commit caused data loss during a multi-AZ failover",
+  "timeline": [
+    {
+      "time": "Friday evening",
+      "event": "Internal monitoring tool alerted to high 5xx errors"
+    },
+    {
+      "time": "after 110 seconds",
+      "event": "Application came back up automatically after master instance failover"
+    },
+    {
+      "time": "shortly after",
+      "event": "Replication failure on all replica instances with duplicate-key error"
+    },
+    {
+      "time": "after 6 hours",
+      "event": "New replicas were created and traffic was redirected"
+    },
+    {
+      "time": "next day",
+      "event": "Data loss was discovered and investigated"
+    },
+    {
+      "time": "after 8-hour meeting",
+      "event": "Missing data was corrected in the RDS database"
+    }
+  ],
+  "resolution": "Changed the value of innodb_flush_log_at_trx_commit from 2 to 1 to ensure data is flushed to disk immediately",
+  "prevention_measures": [
+    "Setting innodb_flush_log_at_trx_commit to 1 for full ACID compliance",
+    "Regularly reviewing MySQL configuration parameters"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://web.archive.org/web/20250207075402/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+  "source_title": "Razorpay"
+}

@@ -1,0 +1,48 @@
+{
+  "incident_id": "circleci-2021-11",
+  "company": "CircleCI",
+  "date": "2021-11-08",
+  "duration_minutes": 109,
+  "affected_services": [
+    "executors",
+    "distribution service",
+    "CI/CD pipeline"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A database schema change was not backwards compatible, causing jobs to become stuck in a 'not running' state.",
+  "timeline": [
+    {
+      "time": "18:50 UTC",
+      "event": "Database schema change deployed, causing jobs to fail"
+    },
+    {
+      "time": "immediately after",
+      "event": "Errors and alerts related to the failure were seen"
+    },
+    {
+      "time": "after rollback",
+      "event": "Data written between deploys became unreadable, causing distribution to fail"
+    },
+    {
+      "time": "after manual modification",
+      "event": "Distribution system was able to ignore the problematic field"
+    },
+    {
+      "time": "19:43 UTC",
+      "event": "Docker executors started recovering"
+    },
+    {
+      "time": "20:19 UTC",
+      "event": "Queue times returned to normal"
+    }
+  ],
+  "resolution": "A manual modification was made to the distribution system to ignore the problematic field, and the primary compute cluster was manually scaled to handle the expected flood of work.",
+  "prevention_measures": [
+    "Implementing fixes to testing strategy",
+    "Changing how the distributor reacts to unexpected data"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+  "source_title": "CircleCI"
+}

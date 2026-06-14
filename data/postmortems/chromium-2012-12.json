@@ -1,0 +1,43 @@
+{
+  "incident_id": "chromium-2012-12",
+  "company": "Google",
+  "date": "2012-12-10",
+  "duration_minutes": null,
+  "affected_services": [
+    "Chrome Sync",
+    "Gmail"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "infra_failure",
+  "root_cause_summary": "A faulty load balancing configuration change in a backend infrastructure component caused the quota service to fail, leading to Chrome Sync Servers telling clients to throttle all data types, resulting in a crash due to faulty logic on the client-side.",
+  "timeline": [
+    {
+      "time": "initial report",
+      "event": "Gmail is down and Chrome is crashing"
+    },
+    {
+      "time": "investigation",
+      "event": "Crash signature is identified and related to SyncDataType parsing"
+    },
+    {
+      "time": "analysis",
+      "event": "Root cause is narrowed down to a server-side issue with the quota service"
+    },
+    {
+      "time": "fix",
+      "event": "Client-side fix is implemented to handle invalid specifics field numbers"
+    },
+    {
+      "time": "verification",
+      "event": "Fix is verified in canary build"
+    }
+  ],
+  "resolution": "A client-side fix was implemented to handle invalid specifics field numbers, and the change was merged into the codebase.",
+  "prevention_measures": [
+    "Implementing a separate function for untrusted input",
+    "Improving unit test coverage for the code path"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://web.archive.org/web/20151008061104/http://code.google.com/p/chromium/issues/detail?id=165171",
+  "source_title": "Google"
+}

@@ -1,0 +1,48 @@
+{
+  "incident_id": "cloudflare-2025-11",
+  "company": "Cloudflare",
+  "date": "2025-11-18",
+  "duration_minutes": 216,
+  "affected_services": [
+    "Core CDN and security services",
+    "Turnstile",
+    "Workers KV",
+    "Dashboard",
+    "Email Security",
+    "Access"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A change to a database system's permissions caused a feature file to output multiple entries, leading to a software failure.",
+  "timeline": [
+    {
+      "time": "11:20 UTC",
+      "event": "Cloudflare's network began experiencing significant failures to deliver core network traffic"
+    },
+    {
+      "time": "11:05 UTC (5 minutes prior to incident)",
+      "event": "A change was made to the ClickHouse query behaviour to make access to underlying tables explicit"
+    },
+    {
+      "time": "initially",
+      "event": "Symptoms were wrongly suspected to be caused by a hyper-scale DDoS attack"
+    },
+    {
+      "time": "14:30 UTC",
+      "event": "The core issue was correctly identified and the propagation of the larger-than-expected feature file was stopped"
+    },
+    {
+      "time": "14:30 UTC",
+      "event": "An earlier version of the feature file was manually inserted into the feature file distribution queue and the core proxy was restarted"
+    },
+    {
+      "time": "17:06 UTC",
+      "event": "All systems at Cloudflare were functioning as normal"
+    }
+  ],
+  "resolution": "The problem was solved by stopping the generation and propagation of the bad feature file and manually inserting a known good file into the feature file distribution queue, then forcing a restart of the core proxy.",
+  "prevention_measures": [],
+  "difficulty": "medium",
+  "source_url": "https://blog.cloudflare.com/18-november-2025-outage/",
+  "source_title": "Cloudflare"
+}

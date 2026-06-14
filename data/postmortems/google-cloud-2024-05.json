@@ -1,0 +1,36 @@
+{
+  "incident_id": "google-cloud-2024-05",
+  "company": "Google Cloud",
+  "date": "2024-05",
+  "duration_minutes": null,
+  "affected_services": [
+    "Google Cloud VMware Engine (GCVE)"
+  ],
+  "estimated_users_impacted": 1,
+  "root_cause_type": "human_error",
+  "root_cause_summary": "A Google operator left a parameter blank when deploying a GCVE Private Cloud, causing it to be deleted after a year.",
+  "timeline": [
+    {
+      "time": "initial deployment",
+      "event": "Google operator deploys GCVE Private Cloud with blank parameter"
+    },
+    {
+      "time": "1 year after deployment",
+      "event": "GCVE Private Cloud is deleted due to blank parameter"
+    },
+    {
+      "time": "after deletion",
+      "event": "Customer and Google teams work to recover GCVE Private Cloud"
+    }
+  ],
+  "resolution": "The customer and Google teams worked together to recover the GCVE Private Cloud, restore network and security configurations, and recover data.",
+  "prevention_measures": [
+    "Deprecating the internal tool that triggered the incident",
+    "Automating the deployment process",
+    "Scrubbing the system database to ensure no other GCVE deployments are at risk",
+    "Correcting the system behavior that sets GCVE Private Clouds for deletion"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident",
+  "source_title": "Google"
+}

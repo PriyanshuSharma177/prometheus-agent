@@ -1,0 +1,34 @@
+{
+  "incident_id": "npm-2014-01",
+  "company": "npm",
+  "date": "2014-01-28",
+  "duration_minutes": null,
+  "affected_services": [
+    "npm blog"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A bug was introduced in the Varnish VCL config on Fastly, causing all requests to go to Manta instead of CouchDB.",
+  "timeline": [
+    {
+      "time": "during change",
+      "event": "Bug introduced in Varnish VCL config"
+    },
+    {
+      "time": "after bug introduction",
+      "event": "Requests started returning 403 Forbidden responses"
+    },
+    {
+      "time": "after error detection",
+      "event": "Fastly support team helped identify root cause"
+    }
+  ],
+  "resolution": "With the help of the Fastly support team, the root cause was identified and understood.",
+  "prevention_measures": [
+    "Explicitly setting req.backend in the vcl_recv function",
+    "Setting up a separate Varnish instance to stage changes"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+  "source_title": "NPM"
+}

@@ -1,0 +1,55 @@
+{
+  "incident_id": "cloudflare-2020-07",
+  "company": "Cloudflare",
+  "date": "2020-07-17",
+  "duration_minutes": 27,
+  "affected_services": [
+    "Internet properties",
+    "Cloudflare services"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A configuration error in the backbone network caused all traffic to be sent to Atlanta, overwhelming the router and causing a network failure.",
+  "timeline": [
+    {
+      "time": "20:25 UTC",
+      "event": "Loss of backbone link between Newark and Chicago"
+    },
+    {
+      "time": "20:25 UTC",
+      "event": "Backbone between Atlanta and Washington, DC is congesting"
+    },
+    {
+      "time": "21:12 UTC",
+      "event": "Configuration change in Atlanta starts the outage"
+    },
+    {
+      "time": "21:12-21:39 UTC",
+      "event": "Atlanta attracts traffic from across the backbone, causing outage"
+    },
+    {
+      "time": "21:39 UTC",
+      "event": "Atlanta router is disabled and traffic begins flowing normally again"
+    },
+    {
+      "time": "21:39-21:47 UTC",
+      "event": "Service is restored"
+    },
+    {
+      "time": "21:47-22:10 UTC",
+      "event": "Core congestion causes some logs to drop"
+    },
+    {
+      "time": "22:10 UTC",
+      "event": "Full recovery, including logs and metrics"
+    }
+  ],
+  "resolution": "The Atlanta router was disabled and traffic began flowing normally again, followed by a global change to the backbone configuration to prevent similar incidents.",
+  "prevention_measures": [
+    "Introduce a maximum-prefix limit on backbone BGP sessions",
+    "Change the BGP local-preference for local server routes"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://web.archive.org/web/20211016040522/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+  "source_title": "Cloudflare"
+}

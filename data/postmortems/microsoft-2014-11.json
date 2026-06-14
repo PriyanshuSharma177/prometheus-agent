@@ -1,0 +1,62 @@
+{
+  "incident_id": "microsoft-2014-11",
+  "company": "Microsoft",
+  "date": "2014-11-19",
+  "duration_minutes": 660,
+  "affected_services": [
+    "Azure Storage",
+    "Virtual Machines",
+    "SQL Geo-Restore",
+    "SQL Import/export",
+    "Websites",
+    "Azure Search",
+    "Azure Cache",
+    "Management Portal",
+    "Service Bus",
+    "Event Hubs",
+    "Visual Studio",
+    "Machine Learning",
+    "HDInsights",
+    "Automation",
+    "Virtual Network",
+    "Stream Analytics",
+    "Active Directory",
+    "StorSimple",
+    "Azure Backup Services"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A bug in the Blob Front-Ends was exposed by a configuration change, resulting in the Blob Front-Ends going into an infinite loop.",
+  "timeline": [
+    {
+      "time": "00:51:00 UTC",
+      "event": "Azure Storage Services became intermittently unavailable"
+    },
+    {
+      "time": "unknown",
+      "event": "Configuration change was introduced as part of an Azure Storage update to improve performance"
+    },
+    {
+      "time": "unknown",
+      "event": "The configuration change was deployed to some production clusters for the past few weeks and was performing as expected for the Table Front-Ends"
+    },
+    {
+      "time": "unknown",
+      "event": "The configuration change was pushed to the entire production service, exposing the bug in the Blob Front-Ends"
+    },
+    {
+      "time": "11:45:00 UTC",
+      "event": "Most customers started seeing availability improvement after mitigation steps were deployed"
+    }
+  ],
+  "resolution": "The configuration change was reverted, and the Blob Front-Ends were restarted to fully undo the update.",
+  "prevention_measures": [
+    "Ensure deployment tools enforce standard protocol of applying production changes in incremental batches",
+    "Improve recovery methods to minimize time to recovery",
+    "Fix the infinite loop bug in the CPU reduction improvement from the Blob Front-Ends before it is rolled out into production",
+    "Improve Service Health Dashboard Infrastructure and protocols"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/",
+  "source_title": "Microsoft"
+}

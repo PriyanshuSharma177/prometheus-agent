@@ -1,0 +1,34 @@
+{
+  "incident_id": "mozilla-2022-01",
+  "company": "Mozilla",
+  "date": "2022-01-13",
+  "duration_minutes": 120,
+  "affected_services": [
+    "Firefox"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A bug in the Necko networking stack caused Firefox to hang when handling HTTP/3 requests with a lower-cased Content-Length header.",
+  "timeline": [
+    {
+      "time": "07:28 UTC",
+      "event": "GCP deployed an unannounced change to make HTTP/3 the default"
+    },
+    {
+      "time": "shortly after",
+      "event": "Spike in crashes and reports of browser hang"
+    },
+    {
+      "time": "09:12 UTC",
+      "event": "HTTP/3 explicitly disabled on GCP, resolving the issue"
+    }
+  ],
+  "resolution": "Disabling HTTP/3 on GCP resolved the issue",
+  "prevention_measures": [
+    "Explicitly setting load balancer settings instead of using 'Automatic (default)'",
+    "Testing HTTP/3 connections with viaduct in continuous integration system"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://web.archive.org/web/20250314111052/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+  "source_title": "Firefox"
+}

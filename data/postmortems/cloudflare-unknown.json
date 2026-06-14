@@ -1,0 +1,39 @@
+{
+  "incident_id": "cloudflare-unknown",
+  "company": "CloudFlare",
+  "date": "unknown",
+  "duration_minutes": 62,
+  "affected_services": [
+    "DNS",
+    "web proxy"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A bad router rule caused all edge routers to fail network-wide.",
+  "timeline": [
+    {
+      "time": "09:47 UTC",
+      "event": "Outage began"
+    },
+    {
+      "time": "immediately",
+      "event": "CloudFlare's ops and network teams were notified"
+    },
+    {
+      "time": "within 30 minutes",
+      "event": "Restoration of CloudFlare's network and services began"
+    },
+    {
+      "time": "10:49 UTC",
+      "event": "All of CloudFlare's services were restored"
+    }
+  ],
+  "resolution": "The bad rule was removed and unresponsive routers were physically rebooted",
+  "prevention_measures": [
+    "more extensive testing of Flowspec provisioned filters",
+    "evaluating isolation of rule application to only necessary data centers"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://web.archive.org/web/20211006135542/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+  "source_title": "Cloudflare"
+}

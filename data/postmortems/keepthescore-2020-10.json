@@ -1,0 +1,35 @@
+{
+  "incident_id": "keepthescore-2020-10",
+  "company": "Keep the Score",
+  "date": "2020-10-17",
+  "duration_minutes": 30,
+  "affected_services": [
+    "production database",
+    "website"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "human_error",
+  "root_cause_summary": "A function meant to delete the local database was accidentally connected to the production database and wiped it",
+  "timeline": [
+    {
+      "time": "22:45 CET",
+      "event": "Production database was accidentally deleted"
+    },
+    {
+      "time": "22:50 CET",
+      "event": "Website was taken into maintenance mode"
+    },
+    {
+      "time": "23:15 CET",
+      "event": "Backup was restored and website went back online"
+    }
+  ],
+  "resolution": "A backup of the database was restored, but 7 hours of scoreboard data was lost",
+  "prevention_measures": [
+    "Removing the function that deletes the database",
+    "Improving backup and recovery processes"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://web.archive.org/web/20201101133510/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+  "source_title": "Keepthescore"
+}

@@ -1,0 +1,32 @@
+# PROMETHEUS — Production Incident Intelligence Agent
+# All dependencies for the entire 4-month build
+
+# LLM + Agent Framework
+langchain
+langchain-groq
+langgraph
+
+# RAG + Vector Store
+llama-index
+llama-index-vector-stores-chroma
+chromadb
+sentence-transformers
+
+# Multimodal / Vision
+google-generativeai
+easyocr
+Pillow
+
+# Code parsing + Git
+tree-sitter
+tree-sitter-python
+gitpython
+
+# Frontend + Config
+streamlit
+python-dotenv
+
+# Web scraping (for postmortem collection)
+requests
+beautifulsoup4
+lxml

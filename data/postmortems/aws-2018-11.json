@@ -1,0 +1,39 @@
+{
+  "incident_id": "aws-2018-11",
+  "company": "AWS",
+  "date": "2018-11-22",
+  "duration_minutes": 84,
+  "affected_services": [
+    "EC2 DNS"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A configuration update incorrectly removed the setting that specifies the minimum healthy hosts for the EC2 DNS resolver fleet in the AP-NORTHEAST-2 Region.",
+  "timeline": [
+    {
+      "time": "08:19 KST",
+      "event": "DNS resolution issues started in the AP-NORTHEAST-2 region"
+    },
+    {
+      "time": "08:21 KST",
+      "event": "AWS engineering team was alerted to the DNS resolution issue"
+    },
+    {
+      "time": "08:48 KST",
+      "event": "Root cause was identified"
+    },
+    {
+      "time": "09:43 KST",
+      "event": "DNS queries from within EC2 instances saw full recovery"
+    }
+  ],
+  "resolution": "Service was restored when the number of healthy hosts was restored to previous levels",
+  "prevention_measures": [
+    "Validating and ensuring correct capacity settings for the EC2 DNS resolver service in every AWS region",
+    "Implementing semantic configuration validation for all EC2 DNS resolver configuration updates",
+    "Adding throttling to ensure that only a limited amount of healthy host capacity can be removed from service each hour"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://aws.amazon.com/message/74876-2/",
+  "source_title": "Amazon"
+}

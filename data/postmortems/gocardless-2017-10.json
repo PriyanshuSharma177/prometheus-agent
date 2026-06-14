@@ -1,0 +1,52 @@
+{
+  "incident_id": "gocardless-2017-10",
+  "company": "GoCardless",
+  "date": "2017-10-10",
+  "duration_minutes": 110,
+  "affected_services": [
+    "API",
+    "Dashboard"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "infra_failure",
+  "root_cause_summary": "A hardware failure on the primary database node, combined with unusual circumstances that prevented the database cluster automation from promoting a new primary node.",
+  "timeline": [
+    {
+      "time": "15:09",
+      "event": "Monitoring detects total outage of API and Dashboard"
+    },
+    {
+      "time": "15:11",
+      "event": "Evidence of disk array failure on primary node found"
+    },
+    {
+      "time": "15:17",
+      "event": "Broken primary Postgres node powered off"
+    },
+    {
+      "time": "15:18",
+      "event": "Error counts cleared in Pacemaker to prompt rediscovery of Postgres instances"
+    },
+    {
+      "time": "16:18",
+      "event": "Decision made to try a different approach to promote a new primary"
+    },
+    {
+      "time": "16:46",
+      "event": "Manually promoted primary Postgres node starts working"
+    },
+    {
+      "time": "16:59",
+      "event": "API and Dashboard confirmed to be back up"
+    }
+  ],
+  "resolution": "The incident was ultimately resolved by manually promoting a new primary node and reconfiguring the backend applications to connect to it.",
+  "prevention_measures": [
+    "Provisioning a new cluster",
+    "Replicating data into it",
+    "Switching traffic over"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/",
+  "source_title": "GoCardless"
+}

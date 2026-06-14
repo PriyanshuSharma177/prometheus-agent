@@ -1,0 +1,51 @@
+{
+  "incident_id": "google-2014-01",
+  "company": "Google",
+  "date": "2014-01-24",
+  "duration_minutes": 25,
+  "affected_services": [
+    "Gmail",
+    "Google+",
+    "Calendar",
+    "Documents"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A software bug in an internal system generated an incorrect configuration.",
+  "timeline": [
+    {
+      "time": "10:55 a.m. PST",
+      "event": "Internal system encountered a software bug and generated an incorrect configuration"
+    },
+    {
+      "time": "11:02 a.m.",
+      "event": "Users began seeing errors on affected services"
+    },
+    {
+      "time": "11:02 a.m.",
+      "event": "Internal monitoring alerted Google's Site Reliability Team"
+    },
+    {
+      "time": "11:14 a.m.",
+      "event": "The system generated a new correct configuration"
+    },
+    {
+      "time": "11:14 a.m.",
+      "event": "Errors subsided rapidly as the correct configuration was sent"
+    },
+    {
+      "time": "11:30 a.m.",
+      "event": "The correct configuration was live everywhere and almost all users' service was restored"
+    }
+  ],
+  "resolution": "The system automatically cleared the original error and generated a new correct configuration",
+  "prevention_measures": [
+    "Correcting the bug in the configuration generator",
+    "Auditing all other critical configuration generation systems",
+    "Adding additional input validation checks for configurations",
+    "Adding additional targeted monitoring to more quickly detect and diagnose the cause of service failure"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://googleblog.blogspot.com/2014/01/todays-outage-for-several-google.html",
+  "source_title": "Google"
+}

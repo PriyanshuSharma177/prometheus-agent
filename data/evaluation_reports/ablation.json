@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-06-07T11:46:40.616974+00:00",
+  "modes": {
+    "full": {
+      "description": "Full pipeline \u2014 all 4 RAGs + LLM (baseline)",
+      "summary": {
+        "n": 16,
+        "avg_overall_score": 26.6,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 31.2,
+        "file_recall": 93.8,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 0.27,
+        "n_with_errors": 16
+      },
+      "delta_from_full": null
+    },
+    "no_llm": {
+      "description": "No LLM (retrieval + regex only)",
+      "summary": {
+        "n": 16,
+        "avg_overall_score": 26.6,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 31.2,
+        "file_recall": 93.8,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 0.06,
+        "n_with_errors": 0
+      },
+      "delta_from_full": {
+        "avg_overall_score": 0.0,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 0.0,
+        "file_recall": 0.0,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": -0.21
+      }
+    },
+    "no_postmortem": {
+      "description": "No incident history RAG",
+      "summary": {
+        "n": 16,
+        "avg_overall_score": 26.6,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 31.2,
+        "file_recall": 93.8,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 2.15,
+        "n_with_errors": 16
+      },
+      "delta_from_full": {
+        "avg_overall_score": 0.0,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 0.0,
+        "file_recall": 0.0,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 1.88
+      }
+    },
+    "no_so": {
+      "description": "No Stack Overflow RAG",
+      "summary": {
+        "n": 16,
+        "avg_overall_score": 26.6,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 31.2,
+        "file_recall": 93.8,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 0.24,
+        "n_with_errors": 16
+      },
+      "delta_from_full": {
+        "avg_overall_score": 0.0,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 0.0,
+        "file_recall": 0.0,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": -0.03
+      }
+    },
+    "no_git": {
+      "description": "No git history RAG (Agent 3 disabled)",
+      "summary": {
+        "n": 16,
+        "avg_overall_score": 26.6,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 31.2,
+        "file_recall": 93.8,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 0.27,
+        "n_with_errors": 16
+      },
+      "delta_from_full": {
+        "avg_overall_score": 0.0,
+        "category_accuracy": 0.0,
+        "severity_accuracy": 0.0,
+        "file_recall": 0.0,
+        "fix_relevance": 0.0,
+        "postmortem_quality": 0.0,
+        "avg_latency_s": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "incident_id": "google-cloud-2021-11",
+  "company": "Google Cloud",
+  "date": "2021-11-12",
+  "duration_minutes": 104,
+  "affected_services": [
+    "Cloud Developer Tools",
+    "Cloud Endpoints",
+    "Cloud Eventarc",
+    "Google App Engine",
+    "Google Cloud Bigtable",
+    "Google Cloud Console",
+    "Google Cloud Infrastructure Components",
+    "Google Cloud Networking",
+    "Google Cloud SQL",
+    "Operations",
+    "Container Registry",
+    "Cloud Spanner",
+    "Cloud Load Balancing",
+    "Firebase Messaging",
+    "Cloud Functions",
+    "Cloud Run"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A new infrastructure feature triggered a latent issue within internal network load balancer code.",
+  "timeline": [
+    {
+      "time": "00:30 US/Pacific",
+      "event": "Incident began"
+    },
+    {
+      "time": "00:36:24 US/Pacific",
+      "event": "Issue with Google Cloud infrastructure components started"
+    },
+    {
+      "time": "01:42 PST",
+      "event": "Engineering team started investigating the issue"
+    },
+    {
+      "time": "02:13 PST",
+      "event": "Issue affecting multiple services, including Cloud App Engine, Cloud Bigtable, and Cloud Console"
+    },
+    {
+      "time": "02:26 PST",
+      "event": "Mitigation work started by engineering team"
+    },
+    {
+      "time": "02:36 PST",
+      "event": "Issue still affecting multiple services, with no ETA for mitigation"
+    },
+    {
+      "time": "02:57 PST",
+      "event": "Mitigation work ongoing, with some services improving"
+    },
+    {
+      "time": "03:38 PST",
+      "event": "Issue partially resolved, with exception of Google App Engine"
+    },
+    {
+      "time": "03:44 PST",
+      "event": "Issue resolved for all affected products"
+    }
+  ],
+  "resolution": "The issue was fully mitigated when the engineering team completed a rollout to disable the vulnerable code path.",
+  "prevention_measures": [
+    "Root cause fix to prevent similar issues in the future"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+  "source_title": "Google"
+}

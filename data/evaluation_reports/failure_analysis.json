@@ -1,0 +1,197 @@
+{
+  "n_cases": 16,
+  "n_passed": 15,
+  "n_partial": 1,
+  "n_failed": 0,
+  "failure_mode_counts": {
+    "retrieval_miss": 1,
+    "wrong_fix_type": 4,
+    "runtime_error": 2
+  },
+  "blamed_agent_counts": {
+    "Agent 2 (Code Traversal)": 1,
+    "Agent 5 (Fix Suggestion)": 4,
+    "workflow": 2
+  },
+  "top_blamed_agent": "Agent 5 (Fix Suggestion)",
+  "top_failure_mode": "wrong_fix_type",
+  "per_case": [
+    {
+      "case_id": "flask_session_keyerror",
+      "case_name": "KeyError accessing missing session attribute",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "flask_blueprint_register",
+      "case_name": "AttributeError on Blueprint registration",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "flask_request_context",
+      "case_name": "RuntimeError working outside request context",
+      "overall_score": 55,
+      "failure_modes": [
+        "retrieval_miss",
+        "wrong_fix_type"
+      ],
+      "blamed_agents": [
+        "Agent 2 (Code Traversal)",
+        "Agent 5 (Fix Suggestion)"
+      ],
+      "suggested_actions": [
+        "Increase top_k_initial, improve query construction, consider re-indexing with larger chunks",
+        "Add fix_type taxonomy examples to FIX_PROMPT"
+      ],
+      "runtime_error": false
+    },
+    {
+      "case_id": "flask_json_decode",
+      "case_name": "JSON decode error in API endpoint",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "cli_unknown_command",
+      "case_name": "Flask CLI failing on unknown command",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "generic_payment_keyerror",
+      "case_name": "Payment processing KeyError (similar to past Stripe incident)",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "deprecation_warning",
+      "case_name": "Deprecated API warning in logs",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "dev_only_import_error",
+      "case_name": "Dev-only import error in test runner",
+      "overall_score": 80,
+      "failure_modes": [
+        "runtime_error",
+        "wrong_fix_type"
+      ],
+      "blamed_agents": [
+        "workflow",
+        "Agent 5 (Fix Suggestion)"
+      ],
+      "suggested_actions": [
+        "Check the error message; usually an LLM JSON parse or retriever miss",
+        "Add fix_type taxonomy examples to FIX_PROMPT"
+      ],
+      "runtime_error": true
+    },
+    {
+      "case_id": "info_log_throttle",
+      "case_name": "Recoverable retry logging",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "flask_url_routing",
+      "case_name": "URL routing rule duplication warning",
+      "overall_score": 80,
+      "failure_modes": [
+        "runtime_error",
+        "wrong_fix_type"
+      ],
+      "blamed_agents": [
+        "workflow",
+        "Agent 5 (Fix Suggestion)"
+      ],
+      "suggested_actions": [
+        "Check the error message; usually an LLM JSON parse or retriever miss",
+        "Add fix_type taxonomy examples to FIX_PROMPT"
+      ],
+      "runtime_error": true
+    },
+    {
+      "case_id": "celery_background_job",
+      "case_name": "Background job retry exhausted",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "oom_kill",
+      "case_name": "Out of memory kill in production",
+      "overall_score": 80,
+      "failure_modes": [
+        "wrong_fix_type"
+      ],
+      "blamed_agents": [
+        "Agent 5 (Fix Suggestion)"
+      ],
+      "suggested_actions": [
+        "Add fix_type taxonomy examples to FIX_PROMPT"
+      ],
+      "runtime_error": false
+    },
+    {
+      "case_id": "db_connection_pool",
+      "case_name": "Database connection pool exhausted",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "env_var_missing",
+      "case_name": "Missing required environment variable",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "auth_token_validation",
+      "case_name": "Auth token validation crashing",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    },
+    {
+      "case_id": "redis_cache_down",
+      "case_name": "Redis cache cluster unreachable",
+      "overall_score": 100,
+      "failure_modes": [],
+      "blamed_agents": [],
+      "suggested_actions": [],
+      "runtime_error": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "incident_id": "google-2019-06",
+  "company": "Google",
+  "date": "2019-06-02",
+  "duration_minutes": 175,
+  "affected_services": [
+    "Google Compute Engine",
+    "App Engine",
+    "Cloud Endpoints",
+    "Cloud Interconnect",
+    "Cloud VPN",
+    "Cloud Console",
+    "Stackdriver Metrics",
+    "Cloud Pub/Sub",
+    "Bigquery",
+    "Cloud Spanner",
+    "Cloud Storage",
+    "G Suite",
+    "YouTube"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "Two normally-benign misconfigurations and a specific software bug combined to initiate the outage, causing network control plane jobs to be descheduled in multiple physical locations.",
+  "timeline": [
+    {
+      "time": "11:45 US/Pacific",
+      "event": "Maintenance event started, descheduling network control plane jobs"
+    },
+    {
+      "time": "11:47-11:49 US/Pacific",
+      "event": "End-user impact began to be seen"
+    },
+    {
+      "time": "13:01 US/Pacific",
+      "event": "Incident had been root-caused, and engineers halted the automation software responsible for the maintenance event"
+    },
+    {
+      "time": "14:03 US/Pacific",
+      "event": "New configuration began to roll out"
+    },
+    {
+      "time": "15:19 US/Pacific",
+      "event": "Recovery of network capacity started"
+    },
+    {
+      "time": "15:40 US/Pacific",
+      "event": "Full service was resumed"
+    }
+  ],
+  "resolution": "Engineers halted the automation software responsible for the maintenance event, re-enabled the network control plane, and applied mitigations specific to their services.",
+  "prevention_measures": [
+    "Halt the datacenter automation software until safeguards are in place",
+    "Harden Google's cluster management software to reject descheduling requests",
+    "Reconfigure network control plane software to handle datacenter maintenance events correctly"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+  "source_title": "Google"
+}

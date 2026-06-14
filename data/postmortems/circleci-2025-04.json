@@ -1,0 +1,62 @@
+{
+  "incident_id": "circleci-2025-04",
+  "company": "CircleCI",
+  "date": "2025-04-04",
+  "duration_minutes": 93,
+  "affected_services": [
+    "CircleCI UI",
+    "build capabilities"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "human_error",
+  "root_cause_summary": "An inadvertently applied Web Application Firewall (WAF) rule blocked legitimate traffic to CircleCI services.",
+  "timeline": [
+    {
+      "time": "00:16 UTC",
+      "event": "A WAF rule was inadvertently introduced that began blocking legitimate traffic to CircleCI services."
+    },
+    {
+      "time": "00:26-00:52 UTC",
+      "event": "Monitoring systems detected degraded performance across multiple services."
+    },
+    {
+      "time": "00:52 UTC",
+      "event": "A new incident was launched with a dedicated response team to investigate the service disruption."
+    },
+    {
+      "time": "01:15 UTC",
+      "event": "Initial investigation revealed broad connectivity issues between the frontend and backing APIs."
+    },
+    {
+      "time": "01:35 UTC",
+      "event": "Automated Terraform drift detection identified a difference in configuration between defined and current WAF settings."
+    },
+    {
+      "time": "01:41 UTC",
+      "event": "The problematic WAF rule was reverted from both affected CloudFront distributions."
+    },
+    {
+      "time": "01:49 UTC",
+      "event": "Error rates decreased across all affected services as traffic was properly routed again."
+    },
+    {
+      "time": "01:55 UTC",
+      "event": "Full service restoration was confirmed across the board."
+    },
+    {
+      "time": "02:59 UTC",
+      "event": "The incident was officially closed after a period of monitoring confirmed stable operation."
+    }
+  ],
+  "resolution": "The problematic WAF rule was reverted from both affected CloudFront distributions.",
+  "prevention_measures": [
+    "Implementing stricter IAM policies to prevent direct modification of infrastructure managed by the infrastructure-as-code pipeline",
+    "Enhancing Terraform's drift detection capabilities to provide faster alerts when critical infrastructure components deviate from their expected state",
+    "Establishing better protocols for implementing and testing WAF rules before they reach production environments",
+    "Adding monitoring specifically for WAF behavior and traffic patterns to detect potential issues more quickly",
+    "Investigating additional technical controls through Security Control Policies (SCPs) to provide organization-wide restrictions on IAM roles"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208",
+  "source_title": "CircleCI"
+}

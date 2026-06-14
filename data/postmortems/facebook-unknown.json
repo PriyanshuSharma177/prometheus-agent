@@ -1,0 +1,51 @@
+{
+  "incident_id": "facebook-unknown",
+  "company": "Facebook",
+  "date": "unknown",
+  "duration_minutes": null,
+  "affected_services": [
+    "Facebook",
+    "DNS"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "human_error",
+  "root_cause_summary": "A command was issued with the intention to assess the availability of global backbone capacity, which unintentionally took down all the connections in the backbone network due to a bug in the audit tool.",
+  "timeline": [
+    {
+      "time": "relative",
+      "event": "Routine maintenance job started"
+    },
+    {
+      "time": "relative",
+      "event": "Command issued to assess global backbone capacity"
+    },
+    {
+      "time": "relative",
+      "event": "Backbone network connections taken down"
+    },
+    {
+      "time": "relative",
+      "event": "DNS servers became unreachable"
+    },
+    {
+      "time": "relative",
+      "event": "Engineers sent onsite to data centers"
+    },
+    {
+      "time": "relative",
+      "event": "Backbone network connectivity restored"
+    },
+    {
+      "time": "relative",
+      "event": "Services brought back online with managed loads"
+    }
+  ],
+  "resolution": "Engineers were sent onsite to the data centers to debug the issue and restart the systems, and then services were brought back online with managed loads to prevent further crashes.",
+  "prevention_measures": [
+    "Improving audit tool",
+    "Simulating global backbone failures in storm drills"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+  "source_title": "Facebook"
+}

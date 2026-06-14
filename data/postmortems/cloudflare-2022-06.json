@@ -1,0 +1,56 @@
+{
+  "incident_id": "cloudflare-2022-06",
+  "company": "Cloudflare",
+  "date": "2022-06-21",
+  "duration_minutes": 93,
+  "affected_services": [
+    "Cloudflare traffic",
+    "websites and services that rely on Cloudflare"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A change to the network configuration in the busiest locations caused an outage due to a re-ordering of terms in the BGP policy, resulting in the withdrawal of critical prefixes.",
+  "timeline": [
+    {
+      "time": "03:56 UTC",
+      "event": "Change deployed to first location"
+    },
+    {
+      "time": "06:17 UTC",
+      "event": "Change deployed to busiest locations, but not MCP locations"
+    },
+    {
+      "time": "06:27 UTC",
+      "event": "Change deployed to MCP-enabled locations, causing outage"
+    },
+    {
+      "time": "06:32 UTC",
+      "event": "Internal Cloudflare incident declared"
+    },
+    {
+      "time": "06:51 UTC",
+      "event": "First change made on a router to verify root cause"
+    },
+    {
+      "time": "06:58 UTC",
+      "event": "Root cause found and understood, work begins to revert change"
+    },
+    {
+      "time": "07:42 UTC",
+      "event": "Last revert completed"
+    },
+    {
+      "time": "09:00 UTC",
+      "event": "Incident closed"
+    }
+  ],
+  "resolution": "The change was reverted, and the affected locations were brought back online",
+  "prevention_measures": [
+    "Implementing MCP-specific test and deploy procedures",
+    "Redesigning the policy statement to prevent unintentional incorrect ordering",
+    "Improving automation suite to enforce improved stagger policy and provide automated 'commit-confirm' rollback"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://web.archive.org/web/20220621124002/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+  "source_title": "Cloudflare"
+}

@@ -1,0 +1,77 @@
+{
+  "incident_id": "cloudflare-2023-01",
+  "company": "Cloudflare",
+  "date": "2023-01-24",
+  "duration_minutes": 121,
+  "affected_services": [
+    "Workers platform",
+    "Zero Trust solution",
+    "Content Delivery Network (CDN)",
+    "WARP",
+    "Cache Purge",
+    "Cache Reserve",
+    "Images",
+    "R2"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A code change to add a 'Last seen at' field to service tokens inadvertently overwrote the 'client secret' value, rendering the tokens invalid.",
+  "timeline": [
+    {
+      "time": "16:55 UTC",
+      "event": "Access engineering team initiated the release that began to overwrite service token metadata"
+    },
+    {
+      "time": "17:05 UTC",
+      "event": "Release was rolled back, stopping further overwrites of service token metadata"
+    },
+    {
+      "time": "17:50 UTC",
+      "event": "First invalid service token for Cloudflare WARP was synced to the global network, impacting WARP and Zero Trust users"
+    },
+    {
+      "time": "18:12 UTC",
+      "event": "Incident was declared due to a large drop in successful WARP device posture uploads"
+    },
+    {
+      "time": "18:19 UTC",
+      "event": "First invalid service token for the Cloudflare API was synced to the global network, impacting Cache Purge, Cache Reserve, Images, and R2"
+    },
+    {
+      "time": "18:21 UTC",
+      "event": "Overwritten service tokens were discovered during the initial investigation"
+    },
+    {
+      "time": "18:28 UTC",
+      "event": "Incident was elevated to include all impacted products"
+    },
+    {
+      "time": "18:51 UTC",
+      "event": "Initial solution was identified and implemented to revert the service token to its original value for the Cloudflare WARP account"
+    },
+    {
+      "time": "18:56 UTC",
+      "event": "Solution was implemented on the Cloudflare API account, impacting Cache Purge, Cache Reserve, Images, and R2"
+    },
+    {
+      "time": "19:00 UTC",
+      "event": "Update was made to the Cloudflare API account, incorrectly overwriting the Cloudflare API account and restarting impact"
+    },
+    {
+      "time": "19:07 UTC",
+      "event": "Cloudflare API was updated to include the correct service token value, ending impact"
+    },
+    {
+      "time": "19:51 UTC",
+      "event": "All affected accounts had their service tokens restored from a database backup, ending the incident"
+    }
+  ],
+  "resolution": "The issue was ultimately resolved by manually restoring the correct service token values for the accounts with overwritten service tokens and then implementing a solution to restore the service tokens of all impacted accounts from an older database copy.",
+  "prevention_measures": [
+    "Implementing a 'not null' check for the 'client secret' value that triggers on empty strings",
+    "Adding additional validation for service token updates"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
+  "source_title": "Cloudflare"
+}

@@ -1,0 +1,52 @@
+{
+  "incident_id": "google-2021-11",
+  "company": "Google",
+  "date": "2021-11-16",
+  "duration_minutes": 114,
+  "affected_services": [
+    "Google Cloud Networking",
+    "Google Cloud Run",
+    "Google App Engine",
+    "Google Cloud Functions",
+    "Apigee",
+    "Firebase"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A bug in the configuration pipeline caused a race condition that pushed a corrupted configuration file to Google Cloud Load Balancing.",
+  "timeline": [
+    {
+      "time": "09:34",
+      "event": "Incident began"
+    },
+    {
+      "time": "09:35",
+      "event": "Customers started receiving 404 errors"
+    },
+    {
+      "time": "09:50",
+      "event": "Google engineers were alerted to the issue"
+    },
+    {
+      "time": "10:08",
+      "event": "Rollback to last known good configuration completed"
+    },
+    {
+      "time": "10:10",
+      "event": "Customers were unable to make changes to their load balancing configuration"
+    },
+    {
+      "time": "11:28",
+      "event": "Customer configuration pushes resumed and normal service was restored"
+    }
+  ],
+  "resolution": "The issue was resolved by rolling back to a known-good configuration and deploying additional patches to prevent recurrence.",
+  "prevention_measures": [
+    "Adding additional alerting",
+    "Adding safeguards to prevent similar issues",
+    "Accelerating planned architectural changes"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+  "source_title": "Google"
+}

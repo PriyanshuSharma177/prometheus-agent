@@ -1,0 +1,45 @@
+{
+  "incident_id": "google-2016-04",
+  "company": "Google",
+  "date": "2016-04-11",
+  "duration_minutes": 18,
+  "affected_services": [
+    "Google Compute Engine",
+    "Cloud VPN",
+    "L3 network load balancers"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A software bug in the network configuration management software triggered an inconsistency in the configuration, causing all GCE IP blocks to be removed.",
+  "timeline": [
+    {
+      "time": "14:50 Pacific Time",
+      "event": "Engineers removed an unused GCE IP block from the network configuration"
+    },
+    {
+      "time": "18:14 Pacific Time",
+      "event": "Cloud VPN in asia-east1 stopped functioning"
+    },
+    {
+      "time": "19:07 Pacific Time",
+      "event": "Last site announcing GCE IP blocks received the new configuration"
+    },
+    {
+      "time": "19:09 Pacific Time",
+      "event": "Inbound traffic to GCE dropped quickly"
+    },
+    {
+      "time": "19:27 Pacific Time",
+      "event": "Outage ended after engineers reverted the configuration changes"
+    }
+  ],
+  "resolution": "Engineers reverted the most recent configuration changes made to the network",
+  "prevention_measures": [
+    "Monitoring targeted GCE network paths to detect changes or failures",
+    "Comparing IP block announcements before and after network configuration changes",
+    "Semantic checks for network configurations to ensure they contain specific Cloud IP blocks"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://status.cloud.google.com/incident/compute/16007",
+  "source_title": "Google"
+}

@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Environment variables - NEVER COMMIT
+config/.env
+*.env
+
+# Data (too large for git)
+data/demo_repo/
+data/chroma_db/
+data/postmortem_links.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Streamlit
+.streamlit/
+
+# Local cache
+.cache/

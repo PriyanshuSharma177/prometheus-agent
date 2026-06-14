@@ -1,0 +1,40 @@
+{
+  "incident_id": "owasa-2023-02",
+  "company": "OWASA",
+  "date": "2023-02-02",
+  "duration_minutes": 2160,
+  "affected_services": [
+    "water supply"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "human_error",
+  "root_cause_summary": "An unintentional operator keystroke caused the overfeed of fluoride at the water treatment plant.",
+  "timeline": [
+    {
+      "time": "11:43",
+      "event": "Operator accidentally instructed the plant's fluoride feed pump to increase its feed rate to 80 percent"
+    },
+    {
+      "time": "11:43 + 12 seconds",
+      "event": "Operator tried to change the command but it didn't register"
+    },
+    {
+      "time": "2:40 p.m.",
+      "event": "Issue was resolved after a lead operator noticed the extra high fluoride levels"
+    },
+    {
+      "time": "next day",
+      "event": "Major water main break occurred"
+    }
+  ],
+  "resolution": "OWASA stopped adding fluoride to the water and is reviewing its policies before reintroducing it to the water supply",
+  "prevention_measures": [
+    "developing solutions to prevent similar failures",
+    "assessing outage risks",
+    "improving water system resiliency",
+    "reviewing communication practices"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://web.archive.org/web/20210226170650/https://indyweek.com/news/archives/human-error-caused-owasa-fluoride-overdose-owasa-sorry/",
+  "source_title": "OWASA"
+}

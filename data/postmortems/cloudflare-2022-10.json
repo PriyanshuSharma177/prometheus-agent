@@ -1,0 +1,70 @@
+{
+  "incident_id": "cloudflare-2022-10",
+  "company": "Cloudflare",
+  "date": "2022-10-25",
+  "duration_minutes": 342,
+  "affected_services": [
+    "Tiered Cache",
+    "Cloudflare Images",
+    "Bandwidth Alliance"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "code_bug",
+  "root_cause_summary": "A bug was introduced in the Tiered Cache system when distributed tracing was added, causing control headers to be cleared and resulting in a 530 DNS error.",
+  "timeline": [
+    {
+      "time": "08:40 UTC",
+      "event": "Software release of a CDN component containing a bug began rolling out"
+    },
+    {
+      "time": "10:35 UTC",
+      "event": "An individual customer alert fires, indicating an increase in 500 error codes"
+    },
+    {
+      "time": "11:20 UTC",
+      "event": "A single small data center is pinpointed as the source of the issue and removed from production"
+    },
+    {
+      "time": "12:30 UTC",
+      "event": "Issue begins spreading more broadly as more data centers get the code changes"
+    },
+    {
+      "time": "14:22 UTC",
+      "event": "530 errors increase as the release starts to roll out to largest data centers"
+    },
+    {
+      "time": "14:39 UTC",
+      "event": "Multiple teams become involved in the investigation as more customers start reporting increases in errors"
+    },
+    {
+      "time": "17:03 UTC",
+      "event": "CDN Release is rolled back in Atlanta and root cause is confirmed"
+    },
+    {
+      "time": "17:28 UTC",
+      "event": "Peak impact with approximately 5% of all HTTP requests resulting in an error with status code 530"
+    },
+    {
+      "time": "17:38 UTC",
+      "event": "An accelerated rollback continues with large data centers acting as Upper tier for many customers"
+    },
+    {
+      "time": "18:04 UTC",
+      "event": "Rollback is complete in all Upper Tiers"
+    },
+    {
+      "time": "18:30 UTC",
+      "event": "Rollback is complete"
+    }
+  ],
+  "resolution": "The issue was resolved by rolling back the faulty release",
+  "prevention_measures": [
+    "Include a larger data center that is configured as a Tiered Cache upper tier in an earlier stage in the release plan",
+    "Expand acceptance test coverage to include a broader set of configurations, including various Tiered Cache topologies",
+    "Alert more aggressively in situations where context on requests is incomplete",
+    "Ensure the system correctly fails fast in an error like this"
+  ],
+  "difficulty": "medium",
+  "source_url": "https://web.archive.org/web/20221112015610/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+  "source_title": "Cloudflare"
+}

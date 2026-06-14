@@ -1,0 +1,62 @@
+{
+  "incident_id": "google-2019-03",
+  "company": "Google",
+  "date": "2019-03-12",
+  "duration_minutes": 250,
+  "affected_services": [
+    "Google Cloud Storage",
+    "Stackdriver Monitoring",
+    "App Engine"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A configuration change to reduce resource usage had a side effect of overloading a key part of the system for looking up the location of blob data.",
+  "timeline": [
+    {
+      "time": "18:40 US/Pacific",
+      "event": "Elevated error rate with Google Cloud Storage began"
+    },
+    {
+      "time": "18:56 US/Pacific",
+      "event": "SREs were alerted to the service disruption and stopped the job making configuration changes"
+    },
+    {
+      "time": "20:31 US/Pacific",
+      "event": "Mitigation work started by Engineering Team"
+    },
+    {
+      "time": "20:46 US/Pacific",
+      "event": "Engineering Team identified potential root causes of the errors"
+    },
+    {
+      "time": "21:15 US/Pacific",
+      "event": "Mitigation work continued"
+    },
+    {
+      "time": "21:47 US/Pacific",
+      "event": "Engineering Team worked to address the root cause"
+    },
+    {
+      "time": "22:15 US/Pacific",
+      "event": "Mitigation work continued"
+    },
+    {
+      "time": "22:51 US/Pacific",
+      "event": "Underlying storage infrastructure started recovering"
+    },
+    {
+      "time": "23:18 US/Pacific",
+      "event": "Issue resolved for all affected projects"
+    }
+  ],
+  "resolution": "SREs stopped the job making configuration changes and manually reduced traffic levels to the blob service to allow tasks to start up without crashing due to high load.",
+  "prevention_measures": [
+    "Improving isolation between regions of the storage service",
+    "Improving ability to quickly provision resources",
+    "Implementing software measures to prevent overloading of key parts of the system",
+    "Improving load shedding behavior of the metadata storage system"
+  ],
+  "difficulty": "easy",
+  "source_url": "https://status.cloud.google.com/incident/storage/19002",
+  "source_title": "Google"
+}

@@ -1,0 +1,58 @@
+{
+  "incident_id": "datadog-2020-09",
+  "company": "Datadog",
+  "date": "2020-09-24",
+  "duration_minutes": 630,
+  "affected_services": [
+    "web tier",
+    "API endpoints",
+    "Logs",
+    "Network performance monitoring",
+    "Alerts",
+    "Infrastructure monitoring",
+    "APM"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "config_change",
+  "root_cause_summary": "A faulty configuration change caused the intake cluster to depend on the local DNS resolver, leading to a failure of the service discovery system.",
+  "timeline": [
+    {
+      "time": "14:27 UTC",
+      "event": "Service degradation began"
+    },
+    {
+      "time": "20:18 UTC",
+      "event": "Web tier and API endpoints fully recovered"
+    },
+    {
+      "time": "20:22 UTC",
+      "event": "Logs fully recovered"
+    },
+    {
+      "time": "21:40 UTC",
+      "event": "Network performance monitoring fully recovered"
+    },
+    {
+      "time": "01:00 UTC",
+      "event": "Alerts fully recovered"
+    },
+    {
+      "time": "01:25 UTC",
+      "event": "Infrastructure monitoring fully recovered"
+    },
+    {
+      "time": "03:00 UTC",
+      "event": "APM fully recovered"
+    }
+  ],
+  "resolution": "The service discovery team stabilized the cluster by cutting it off from all its clients and controlling re-admission, and other teams temporarily eliminated the dependency on service discovery and dynamic configuration.",
+  "prevention_measures": [
+    "Further decoupling the control plane and the data plane",
+    "Improving the resilience of service discovery",
+    "Improving the resilience of the web tier",
+    "Regularly testing the types of failures experienced"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+  "source_title": "Datadog"
+}

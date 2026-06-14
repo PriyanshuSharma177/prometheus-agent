@@ -1,0 +1,42 @@
+{
+  "incident_id": "etsy-2012-01",
+  "company": "Etsy",
+  "date": "2012-01-23",
+  "duration_minutes": null,
+  "affected_services": [
+    "search"
+  ],
+  "estimated_users_impacted": null,
+  "root_cause_type": "infra_failure",
+  "root_cause_summary": "Multicast rsync caused an epic failure for the network, killing the entire site for several minutes due to saturated CPU on core switches.",
+  "timeline": [
+    {
+      "time": "15:25",
+      "event": "Testing multicast rsync in production"
+    },
+    {
+      "time": "15:26",
+      "event": "Monitoring network graphs"
+    },
+    {
+      "time": "15:31",
+      "event": "Site goes down due to network saturation"
+    },
+    {
+      "time": "after failure",
+      "event": "Experimenting with BitTorrent package herd"
+    },
+    {
+      "time": "after experimentation",
+      "event": "Integrating BitTorrent protocol into Solr"
+    }
+  ],
+  "resolution": "Integrating BitTorrent protocol into Solr to replace HTTP replication",
+  "prevention_measures": [
+    "testing new protocols in a controlled environment",
+    "monitoring network performance"
+  ],
+  "difficulty": "hard",
+  "source_url": "https://web.archive.org/web/20211201033341/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+  "source_title": "Etsy"
+}
